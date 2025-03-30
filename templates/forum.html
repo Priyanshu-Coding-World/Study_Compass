@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block title %}Community Forum - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Community Forum</h1>
+    <p class="lead">Connect with fellow students, share knowledge, and get help with your questions.</p>
+    
+    <!-- Forum Actions -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3 mb-md-0">
+            <a href="{{ url_for('new_forum_topic') }}" class="btn btn-success">
+                <i class="fas fa-plus-circle me-2"></i>Create New Topic
+            </a>
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex justify-content-md-end">
+                <div class="input-group" style="max-width: 300px;">
+                    <label class="input-group-text" for="topicSorter">Sort By</label>
+                    <select class="form-select" id="topicSorter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="most-viewed">Most Viewed</option>
+                        <option value="a-z">Alphabetical</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Forum Topics -->
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">Discussion Topics</h4>
+        </div>
+        <div class="card-body">
+            <div id="forumTopics">
+                {% if topics %}
+                    {% for topic in topics %}
+                    <div class="forum-topic" data-created="{{ topic.date_created }}" data-views="{{ topic.views }}" data-title="{{ topic.title }}">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <h5><a href="{{ url_for('forum_topic', topic_id=topic.id) }}">{{ topic.title }}</a></h5>
+                                <p class="text-muted mb-1">
+                                    <small>
+                                        <i class="fas fa-user me-1"></i> {{ topic.author }}
+                                        <i class="fas fa-calendar-alt ms-3 me-1"></i> {{ topic.date_created.strftime('%b %d, %Y') }}
+                                    </small>
+                                </p>
+                                <p class="mb-0">{{ topic.content[:150] }}{% if topic.content|length > 150 %}...{% endif %}</p>
+                            </div>
+                            <div class="col-md-3 text-md-end mt-2 mt-md-0">
+                                <span class="badge bg-primary me-2"><i class="fas fa-eye me-1"></i> {{ topic.views }} views</span>
+                                {% set post_count = topic.id|post_count %}
+                                <span class="badge bg-secondary"><i class="fas fa-comment me-1"></i> {{ post_count }} replies</span>
+                                <a href="{{ url_for('forum_topic', topic_id=topic.id) }}" class="btn btn-outline-primary btn-sm mt-2 d-block d-md-inline-block">View Discussion</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-comments fa-3x mb-3 text-muted"></i>
+                    <p class="mb-0">No topics have been created yet. Be the first to start a discussion!</p>
+                    <a href="{{ url_for('new_forum_topic') }}" class="btn btn-success mt-3">Create New Topic</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Forum Guidelines -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4 class="mb-0">Forum Guidelines</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-check-circle me-2 text-success"></i>Do's</h5>
+                    <ul>
+                        <li>Be respectful and considerate of others</li>
+                        <li>Stay on topic and keep posts relevant to the discussion</li>
+                        <li>Provide helpful and constructive feedback</li>
+                        <li>Share resources and knowledge to help fellow students</li>
+                        <li>Check for existing topics before creating a new one</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-times-circle me-2 text-danger"></i>Don'ts</h5>
+                    <ul>
+                        <li>Post offensive, discriminatory, or inappropriate content</li>
+                        <li>Share personal information about yourself or others</li>
+                        <li>Spam or post promotional content unrelated to education</li>
+                        <li>Plagiarize or post copyrighted material without permission</li>
+                        <li>Create multiple threads for the same topic</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/forum.js') }}"></script>
+{% endblock %}

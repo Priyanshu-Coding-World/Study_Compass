@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block title %}Flashcard Generator - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Flashcard Generator</h1>
+    <p class="lead">Create digital flashcards to help memorize key concepts, definitions, and facts.</p>
+    
+    <div class="row">
+        <div class="col-lg-5">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">Create Flashcards</h4>
+                </div>
+                <div class="card-body">
+                    <form id="flashcardForm" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="flashcardSetName" class="form-label">Flashcard Set Name (Optional)</label>
+                            <input type="text" class="form-control" id="flashcardSetName" placeholder="e.g., Biology Chapter 5">
+                        </div>
+                        
+                        <!-- Flashcard inputs will be added here by JavaScript -->
+                        
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <button type="button" id="addFlashcardBtn" class="btn btn-outline-primary">
+                                    <i class="fas fa-plus me-1"></i> Add Another Flashcard
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sync me-1"></i> Generate Flashcards
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Flashcard Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Keep questions clear and specific</li>
+                        <li class="list-group-item">Write concise answers</li>
+                        <li class="list-group-item">Create cards right after learning new material</li>
+                        <li class="list-group-item">Use the study mode for active recall practice</li>
+                        <li class="list-group-item">Click on cards to flip between question and answer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-7">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Your Flashcards</h4>
+                    <button type="button" id="studyFlashcardsBtn" class="btn btn-outline-success btn-sm" style="display: none;">
+                        <i class="fas fa-graduation-cap me-1"></i> Study Mode
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="flashcardContainer" class="row">
+                        <!-- Generated flashcards will appear here -->
+                        <div class="col-12 text-center py-5 text-muted">
+                            <i class="fas fa-sticky-note fa-3x mb-3"></i>
+                            <p>Your flashcards will appear here after you create them.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/study_tools.js') }}"></script>
+{% endblock %}

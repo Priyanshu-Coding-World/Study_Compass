@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+{% block title %}Academic Resources - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Academic Resources</h1>
+    
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Filter Resources</h5>
+        </div>
+        <div class="card-body">
+            <form id="resourceFilterForm" method="get" action="{{ url_for('resources') }}">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <label for="categoryFilter" class="form-label">Subject Category</label>
+                        <select class="form-select resource-filter" id="categoryFilter" name="category">
+                            <option value="all" {% if selected_category == 'all' %}selected{% endif %}>All Categories</option>
+                            {% for category in categories %}
+                            <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <label for="levelFilter" class="form-label">Academic Level</label>
+                        <select class="form-select resource-filter" id="levelFilter" name="level">
+                            <option value="all" {% if selected_level == 'all' %}selected{% endif %}>All Levels</option>
+                            {% for level in levels %}
+                            <option value="{{ level }}" {% if selected_level == level %}selected{% endif %}>{{ level }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">Apply</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Resources Table -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Resources</h5>
+            <a href="{{ url_for('submit_resource') }}" class="btn btn-sm btn-success">
+                <i class="fas fa-plus me-1"></i> Submit Resource
+            </a>
+        </div>
+        <div class="card-body">
+            {% if resources %}
+            <div class="table-responsive">
+                <table class="table table-hover datatable" id="resourceTable">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Level</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for resource in resources %}
+                        <tr>
+                            <td>
+                                <strong>{{ resource.title }}</strong>
+                                <div class="text-muted small">{{ resource.description[:100] }}{% if resource.description|length > 100 %}...{% endif %}</div>
+                            </td>
+                            <td>{{ resource.category }}</td>
+                            <td>{{ resource.level }}</td>
+                            <td>
+                                <a href="{{ resource.url }}" class="btn btn-sm btn-primary" target="_blank" rel="noopener">
+                                    <i class="fas fa-external-link-alt me-1"></i> Visit
+                                </a>
+                                <button class="btn btn-sm btn-outline-secondary copy-link-btn" data-url="{{ resource.url }}" title="Copy Link">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i> No resources found with the selected filters. Try changing your filters or <a href="{{ url_for('submit_resource') }}">submit a new resource</a>.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Submit Resources CTA -->
+    <div class="card mt-4 bg-primary text-white">
+        <div class="card-body p-4 text-center">
+            <h3>Have a Resource to Share?</h3>
+            <p class="lead">Help your fellow students by contributing quality learning resources.</p>
+            <a href="{{ url_for('submit_resource') }}" class="btn btn-light">Submit a Resource</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/resources.js') }}"></script>
+{% endblock %}

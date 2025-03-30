@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block title %}Citation Generator - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Citation Generator</h1>
+    <p class="lead">Generate properly formatted citations for academic papers and bibliographies.</p>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">Create Citation</h4>
+                </div>
+                <div class="card-body">
+                    <form id="citationForm" class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="citationType" class="form-label">Source Type</label>
+                            <select class="form-select" id="citationType" required>
+                                <option value="">Select source type</option>
+                                <option value="book">Book</option>
+                                <option value="journal">Journal Article</option>
+                                <option value="website">Website</option>
+                            </select>
+                        </div>
+                        
+                        <div id="citationFields">
+                            <!-- Fields will be dynamically populated based on citation type -->
+                        </div>
+                        
+                        <button type="button" id="generateCitationBtn" class="btn btn-primary mt-3">
+                            <i class="fas fa-quote-right me-1"></i> Generate Citation
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Citation Result -->
+            <div id="citationResult" class="card" style="display: none;">
+                <div class="card-header">
+                    <h4 class="mb-0">Citation Result</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Citation will be displayed here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Citation Style</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="citationStyle" id="styleAPA" value="apa" checked>
+                        <label class="form-check-label" for="styleAPA">
+                            APA (American Psychological Association)
+                        </label>
+                    </div>
+                    <div class="text-muted small mt-2 mb-3">
+                        <em>Currently only APA style is available. More styles coming soon.</em>
+                    </div>
+                    
+                    <h6 class="mt-4">About APA Style</h6>
+                    <p class="small">APA style is commonly used in the social sciences, education, and business. The 7th edition of the APA Manual is the most recent version.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Citation Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Include all required information for accurate citations</li>
+                        <li class="list-group-item">Double-check author names and publication dates</li>
+                        <li class="list-group-item">For websites, use the "last updated" date if available</li>
+                        <li class="list-group-item">Use DOIs (Digital Object Identifiers) when available for journal articles</li>
+                        <li class="list-group-item">Always verify citations against your institution's guidelines</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/study_tools.js') }}"></script>
+{% endblock %}

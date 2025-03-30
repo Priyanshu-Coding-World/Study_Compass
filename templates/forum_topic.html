@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ topic.title }} - Forum - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('forum') }}">Forum</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ topic.title }}</li>
+        </ol>
+    </nav>
+    
+    <!-- Topic -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2 class="mb-0">{{ topic.title }}</h2>
+        </div>
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <span class="text-muted">Posted by <strong>{{ topic.author }}</strong> on {{ topic.date_created.strftime('%B %d, %Y at %I:%M %p') }}</span>
+                </div>
+                <div>
+                    <span class="badge bg-secondary"><i class="fas fa-eye me-1"></i> {{ topic.views }} views</span>
+                </div>
+            </div>
+            <div class="topic-content mb-3">
+                {{ topic.content|replace('\n', '<br>')|safe }}
+            </div>
+            <button class="btn btn-outline-primary btn-sm reply-button">
+                <i class="fas fa-reply me-1"></i> Reply
+            </button>
+        </div>
+    </div>
+    
+    <!-- Replies -->
+    <h3 class="mb-3">Replies</h3>
+    {% if posts %}
+        {% for post in posts %}
+        <div class="card forum-post mb-3">
+            <div class="card-body">
+                <div class="forum-post-meta d-flex justify-content-between">
+                    <span>{{ post.author }}</span>
+                    <span>{{ post.date_created.strftime('%B %d, %Y at %I:%M %p') }}</span>
+                </div>
+                <div class="forum-post-content mt-3">
+                    {{ post.content|replace('\n', '<br>')|safe }}
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-outline-secondary btn-sm reply-button" data-quote="{{ post.content|truncate(100, true) }} ({{ post.author }})">
+                        <i class="fas fa-reply me-1"></i> Quote & Reply
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i> No replies yet. Be the first to respond!
+        </div>
+    {% endif %}
+    
+    <!-- Reply Form -->
+    <div class="card mt-4" id="replyForm">
+        <div class="card-header">
+            <h4 class="mb-0">Post a Reply</h4>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('forum_reply', topic_id=topic.id) }}" method="post" class="forum-form">
+                {{ form.csrf_token }}
+                <div class="mb-3">
+                    {{ form.content.label(class="form-label") }}
+                    {{ form.content(class="form-control", rows="5", placeholder="Write your response here...") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.author.label(class="form-label") }}
+                    {{ form.author(class="form-control", placeholder="Your name") }}
+                </div>
+                <div class="text-end">
+                    {{ form.submit(class="btn btn-primary") }}
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Related Topics -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4 class="mb-0">Start a New Discussion</h4>
+        </div>
+        <div class="card-body text-center">
+            <p>Have a different question or topic you'd like to discuss?</p>
+            <a href="{{ url_for('new_forum_topic') }}" class="btn btn-success">
+                <i class="fas fa-plus-circle me-1"></i> Create New Topic
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/forum.js') }}"></script>
+{% endblock %}

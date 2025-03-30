@@ -1,0 +1,239 @@
+{% extends "layout.html" %}
+
+{% block title %}Career Quiz - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Career Interest Quiz</h1>
+    <p class="lead">Discover career paths that might be a good match for your interests, skills, and preferences.</p>
+    
+    <!-- Quiz Container -->
+    <div id="quizContainer" class="card">
+        <div class="card-header">
+            <h4 class="mb-0">Answer the questions below to get personalized career recommendations</h4>
+        </div>
+        <div class="card-body">
+            <form id="careerQuizForm">
+                <!-- Question 1 -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">1. What field interests you most?</label>
+                    <div class="mt-2">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="interest_area" id="interestTech" value="technology" required>
+                            <label class="form-check-label" for="interestTech">
+                                Technology & Computing
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="interest_area" id="interestHealth" value="healthcare" required>
+                            <label class="form-check-label" for="interestHealth">
+                                Healthcare & Medicine
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="interest_area" id="interestBusiness" value="business" required>
+                            <label class="form-check-label" for="interestBusiness">
+                                Business & Finance
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="interest_area" id="interestArts" value="arts" required>
+                            <label class="form-check-label" for="interestArts">
+                                Arts & Humanities
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="interest_area" id="interestScience" value="science" required>
+                            <label class="form-check-label" for="interestScience">
+                                Science & Research
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="interest_area" id="interestEducation" value="education" required>
+                            <label class="form-check-label" for="interestEducation">
+                                Education & Teaching
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="interest_area" id="interestTrades" value="trades" required>
+                            <label class="form-check-label" for="interestTrades">
+                                Skilled Trades
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">2. What type of work environment do you prefer?</label>
+                    <div class="mt-2">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_environment" id="envOffice" value="office" required>
+                            <label class="form-check-label" for="envOffice">
+                                Traditional Office Setting
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_environment" id="envRemote" value="remote" required>
+                            <label class="form-check-label" for="envRemote">
+                                Remote/Work from Home
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_environment" id="envOutdoors" value="outdoors" required>
+                            <label class="form-check-label" for="envOutdoors">
+                                Outdoors/Field Work
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_environment" id="envLab" value="laboratory" required>
+                            <label class="form-check-label" for="envLab">
+                                Laboratory/Research Setting
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_environment" id="envClassroom" value="classroom" required>
+                            <label class="form-check-label" for="envClassroom">
+                                Classroom/Educational Setting
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="work_environment" id="envVaried" value="varied" required>
+                            <label class="form-check-label" for="envVaried">
+                                Varied/Multiple Settings
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">3. How do you prefer to work?</label>
+                    <div class="mt-2">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_style" id="styleTeam" value="team" required>
+                            <label class="form-check-label" for="styleTeam">
+                                Collaboratively in teams
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_style" id="styleIndependent" value="independent" required>
+                            <label class="form-check-label" for="styleIndependent">
+                                Independently with minimal supervision
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="work_style" id="styleMix" value="mix" required>
+                            <label class="form-check-label" for="styleMix">
+                                A mix of teamwork and independent work
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="work_style" id="styleLeadership" value="leadership" required>
+                            <label class="form-check-label" for="styleLeadership">
+                                In leadership positions guiding others
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">4. What level of education are you willing to pursue?</label>
+                    <div class="mt-2">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="education_willingness" id="eduHighSchool" value="high_school" required>
+                            <label class="form-check-label" for="eduHighSchool">
+                                High School Diploma or GED
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="education_willingness" id="eduAssociate" value="associate" required>
+                            <label class="form-check-label" for="eduAssociate">
+                                Associate Degree (2 years)
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="education_willingness" id="eduBachelor" value="bachelor" required>
+                            <label class="form-check-label" for="eduBachelor">
+                                Bachelor's Degree (4 years)
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="education_willingness" id="eduMaster" value="master" required>
+                            <label class="form-check-label" for="eduMaster">
+                                Master's Degree (additional 1-2 years)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="education_willingness" id="eduDoctoral" value="doctoral" required>
+                            <label class="form-check-label" for="eduDoctoral">
+                                Doctoral Degree (additional 3+ years)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question 5 -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">5. What skills or strengths do you possess?</label>
+                    <div class="mt-2">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="skills_strengths" id="skillsTechnical" value="technical" required>
+                            <label class="form-check-label" for="skillsTechnical">
+                                Technical/Analytical Skills
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="skills_strengths" id="skillsCreative" value="creative" required>
+                            <label class="form-check-label" for="skillsCreative">
+                                Creative/Artistic Abilities
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="skills_strengths" id="skillsPeople" value="people" required>
+                            <label class="form-check-label" for="skillsPeople">
+                                People/Communication Skills
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="skills_strengths" id="skillsProblem" value="problem_solving" required>
+                            <label class="form-check-label" for="skillsProblem">
+                                Problem-Solving Abilities
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="skills_strengths" id="skillsOrganization" value="organization" required>
+                            <label class="form-check-label" for="skillsOrganization">
+                                Organizational/Management Skills
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="skills_strengths" id="skillsPhysical" value="physical" required>
+                            <label class="form-check-label" for="skillsPhysical">
+                                Physical/Manual Dexterity
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search me-2"></i>Get Career Recommendations
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Results Container (hidden initially) -->
+    <div id="quizResults" class="mt-4" style="display: none;">
+        <!-- Results will be loaded here by JavaScript -->
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/career.js') }}"></script>
+{% endblock %}

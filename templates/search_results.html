@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+
+{% block title %}Search Results for "{{ query }}" - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Search Results</h1>
+    <p class="lead">Results for: <strong>{{ query }}</strong></p>
+    
+    <!-- Search Form -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form action="{{ url_for('search') }}" method="get">
+                <div class="input-group">
+                    <input type="search" class="form-control" placeholder="Search again..." name="q" value="{{ query }}" required>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-search me-1"></i> Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Resources Results -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Resources</h3>
+            <span class="badge bg-primary">{{ results.resources|length }} results</span>
+        </div>
+        <div class="card-body">
+            {% if results.resources %}
+                <div class="list-group">
+                    {% for resource in results.resources %}
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ resource.title|highlight(query)|safe }}</h5>
+                            <small>{{ resource.level }}</small>
+                        </div>
+                        <p class="mb-1">{{ resource.description|highlight(query)|safe }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Category: {{ resource.category|highlight(query)|safe }}</small>
+                            <a href="{{ resource.url }}" class="btn btn-sm btn-primary" target="_blank" rel="noopener">
+                                Visit Resource
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No resources matching your search.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Forum Topics Results -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Forum Topics</h3>
+            <span class="badge bg-primary">{{ results.forum_topics|length }} results</span>
+        </div>
+        <div class="card-body">
+            {% if results.forum_topics %}
+                <div class="list-group">
+                    {% for topic in results.forum_topics %}
+                    <a href="{{ url_for('forum_topic', topic_id=topic.id) }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ topic.title|highlight(query)|safe }}</h5>
+                            <small>{{ topic.date_created.strftime('%b %d, %Y') }}</small>
+                        </div>
+                        <p class="mb-1">{{ topic.content[:200]|highlight(query)|safe }}{% if topic.content|length > 200 %}...{% endif %}</p>
+                        <small class="text-muted">By {{ topic.author }} | {{ topic.views }} views</small>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No forum topics matching your search.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Forum Posts Results -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Forum Replies</h3>
+            <span class="badge bg-primary">{{ results.forum_posts|length }} results</span>
+        </div>
+        <div class="card-body">
+            {% if results.forum_posts %}
+                <div class="list-group">
+                    {% for post in results.forum_posts %}
+                    <a href="{{ url_for('forum_topic', topic_id=post.topic_id) }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Reply in Topic #{{ post.topic_id }}</h5>
+                            <small>{{ post.date_created.strftime('%b %d, %Y') }}</small>
+                        </div>
+                        <p class="mb-1">{{ post.content[:200]|highlight(query)|safe }}{% if post.content|length > 200 %}...{% endif %}</p>
+                        <small class="text-muted">By {{ post.author }}</small>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No forum replies matching your search.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Career Results -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Career Paths</h3>
+            <span class="badge bg-primary">{{ results.career_paths|length }} results</span>
+        </div>
+        <div class="card-body">
+            {% if results.career_paths %}
+                <div class="row">
+                    {% for career in results.career_paths %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h4 class="card-title">{{ career.title|highlight(query)|safe }}</h4>
+                                <p class="card-text">{{ career.description|highlight(query)|safe }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="badge bg-info me-1">{{ career.education_requirements[:20] }}...</span>
+                                    </div>
+                                    <a href="{{ url_for('career') }}" class="btn btn-sm btn-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No career paths matching your search.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- No Results Message -->
+    {% if not results.resources and not results.forum_topics and not results.forum_posts and not results.career_paths %}
+    <div class="alert alert-info">
+        <h4 class="alert-heading">No Results Found</h4>
+        <p>We couldn't find any content matching your search for "<strong>{{ query }}</strong>".</p>
+        <hr>
+        <p class="mb-0">Suggestions:</p>
+        <ul>
+            <li>Check your spelling</li>
+            <li>Try more general keywords</li>
+            <li>Try different keywords</li>
+            <li>Browse our <a href="{{ url_for('resources') }}">resource directory</a> or <a href="{{ url_for('forum') }}">forum</a> directly</li>
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

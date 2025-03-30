@@ -1,0 +1,193 @@
+{% extends "layout.html" %}
+
+{% block title %}About - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">About The Student's Compass</h1>
+    
+    <!-- Mission and Vision -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="card-title">Our Mission</h2>
+            <p class="lead">To guide students on their academic journey by providing comprehensive resources, tools, and community support for educational and career success.</p>
+            
+            <h3 class="mt-4">Our Vision</h3>
+            <p>We envision a world where every student has access to the resources, guidance, and support they need to navigate their academic path and future career. The Student's Compass aims to be a trusted guide that helps students discover their potential and achieve their goals.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card bg-primary text-white h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-book fa-3x mb-3"></i>
+                            <h4>Knowledge</h4>
+                            <p>Curating high-quality educational resources from trusted sources</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card bg-primary text-white h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-users fa-3x mb-3"></i>
+                            <h4>Community</h4>
+                            <p>Building a supportive community of learners who help each other succeed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-primary text-white h-100">
+                        <div class="card-body text-center">
+                            <i class="fas fa-compass fa-3x mb-3"></i>
+                            <h4>Guidance</h4>
+                            <p>Providing tools and information to help students navigate academic and career decisions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Our Story -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2 class="mb-0">Our Story</h2>
+        </div>
+        <div class="card-body">
+            <p>The Student's Compass was created by a team of educators, students, and professionals who recognized the need for a comprehensive platform that brings together academic resources, study tools, and career guidance in one place.</p>
+            
+            <p>Drawing from their experiences in education and career development, the team set out to build a platform that addresses the challenges students face throughout their academic journey - from finding quality learning resources to planning their future careers.</p>
+            
+            <p>Today, The Student's Compass continues to evolve, driven by our commitment to supporting students' success and our belief that access to quality resources and guidance should be available to all.</p>
+        </div>
+    </div>
+    
+    <!-- What We Offer -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2 class="mb-0">What We Offer</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4><i class="fas fa-folder-open me-2 text-primary"></i>Resource Directory</h4>
+                    <p>A curated collection of high-quality educational resources across various subjects and academic levels, making it easy to find materials that match your learning needs.</p>
+                    
+                    <h4><i class="fas fa-tools me-2 text-primary"></i>Study Tools</h4>
+                    <p>Practical tools designed to enhance your learning experience, including a GPA calculator, timetable builder, flashcard generator, and citation tool.</p>
+                    
+                    <h4><i class="fas fa-briefcase me-2 text-primary"></i>Career Exploration</h4>
+                    <p>Information on various career paths, their requirements, and growth opportunities, along with a career quiz to help you discover options that match your interests and skills.</p>
+                </div>
+                <div class="col-md-6">
+                    <h4><i class="fas fa-comments me-2 text-primary"></i>Community Forum</h4>
+                    <p>A space to connect with fellow students, ask questions, share knowledge, and participate in discussions about academic and career topics.</p>
+                    
+                    <h4><i class="fas fa-search me-2 text-primary"></i>Search Functionality</h4>
+                    <p>A powerful search feature that helps you find relevant content across all sections of the platform, saving you time and effort.</p>
+                    
+                    <h4><i class="fas fa-envelope me-2 text-primary"></i>Contact & Submission</h4>
+                    <p>Easy ways to get in touch with us and contribute to the platform by submitting resources or providing feedback.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="card mb-4" id="faq">
+        <div class="card-header">
+            <h2 class="mb-0">Frequently Asked Questions</h2>
+        </div>
+        <div class="card-body">
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h3 class="accordion-header" id="faqHeading1">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
+                            Is The Student's Compass free to use?
+                        </button>
+                    </h3>
+                    <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! The Student's Compass is completely free to use. All of our resources, tools, and community features are available without any charges or subscription fees.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h3 class="accordion-header" id="faqHeading2">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                            How can I contribute to The Student's Compass?
+                        </button>
+                    </h3>
+                    <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            There are several ways to contribute:
+                            <ul>
+                                <li>Submit educational resources through our <a href="{{ url_for('submit_resource') }}">resource submission form</a></li>
+                                <li>Participate in discussions on our <a href="{{ url_for('forum') }}">forum</a></li>
+                                <li>Provide feedback or suggestions through our <a href="{{ url_for('contact') }}">contact form</a></li>
+                                <li>Share The Student's Compass with friends and classmates who might benefit from it</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h3 class="accordion-header" id="faqHeading3">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+                            How do you select resources for the directory?
+                        </button>
+                    </h3>
+                    <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            We carefully evaluate resources based on several criteria:
+                            <ul>
+                                <li>Educational value and accuracy of information</li>
+                                <li>Quality of presentation and usability</li>
+                                <li>Relevance to academic subjects or career development</li>
+                                <li>Accessibility (with preference for free resources)</li>
+                                <li>Reputation of the source</li>
+                            </ul>
+                            User-submitted resources go through the same evaluation process before being added to our directory.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h3 class="accordion-header" id="faqHeading4">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+                            Are the study tools compatible with mobile devices?
+                        </button>
+                    </h3>
+                    <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, all of our study tools are designed to be responsive and work well on mobile devices, tablets, and desktop computers. You can access and use them from any device with a web browser.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h3 class="accordion-header" id="faqHeading5">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+                            How accurate is the career quiz?
+                        </button>
+                    </h3>
+                    <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Our career quiz is designed to provide general guidance based on your interests and preferences. It should be considered a starting point for exploration rather than a definitive assessment. We recommend using the quiz results as one of several tools in your career exploration process, along with research, informational interviews, and if possible, consultation with career counselors.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact CTA -->
+    <div class="card bg-primary text-white">
+        <div class="card-body p-4 text-center">
+            <h3>Have More Questions?</h3>
+            <p class="lead">We'd love to hear from you! Reach out to us with your questions, feedback, or suggestions.</p>
+            <a href="{{ url_for('contact') }}" class="btn btn-light">Contact Us</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "layout.html" %}
+
+{% block title %}Submit a Resource - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Submit a Resource</h1>
+    <p class="lead">Help fellow students by sharing valuable educational resources you've found.</p>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Resource Information</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" id="resourceSubmissionForm" class="needs-validation" novalidate>
+                        {{ form.csrf_token }}
+                        
+                        <div class="mb-3">
+                            {{ form.title.label(class="form-label required-field") }}
+                            {{ form.title(class="form-control", placeholder="A descriptive title for the resource") }}
+                            {% if form.title.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.title.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.description.label(class="form-label required-field") }}
+                            {{ form.description(class="form-control", rows="4", placeholder="Describe what this resource offers and why it's valuable") }}
+                            {% if form.description.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.description.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.url.label(class="form-label required-field") }}
+                            {{ form.url(class="form-control", placeholder="https://www.example.com", id="url") }}
+                            {% if form.url.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.url.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.category.label(class="form-label required-field") }}
+                                {{ form.category(class="form-select") }}
+                                {% if form.category.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.category.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                {{ form.level.label(class="form-label required-field") }}
+                                {{ form.level(class="form-select") }}
+                                {% if form.level.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.level.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Optional Tags -->
+                        <div class="mb-3">
+                            <label for="tags" class="form-label">Tags (Optional)</label>
+                            <input type="text" class="form-control" id="tags" placeholder="Add tags and press Enter">
+                            <input type="hidden" id="tagsHidden" name="tags" value="">
+                            <div class="form-text">Press Enter or comma after each tag</div>
+                            <div id="tagContainer" class="mt-2"></div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.author.label(class="form-label required-field") }}
+                            {{ form.author(class="form-control", placeholder="Your name") }}
+                            {% if form.author.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.author.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="text-end">
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4 mt-4 mt-lg-0">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Submission Guidelines</h5>
+                </div>
+                <div class="card-body">
+                    <p>We welcome resources that are:</p>
+                    <ul>
+                        <li>Educational and informative</li>
+                        <li>Relevant to academic subjects or career development</li>
+                        <li>Accessible (free resources are preferred)</li>
+                        <li>From reputable sources</li>
+                        <li>Clear and well-organized</li>
+                    </ul>
+                    
+                    <p>Please avoid submitting:</p>
+                    <ul>
+                        <li>Promotional or heavily commercial content</li>
+                        <li>Resources that require paid subscriptions without free options</li>
+                        <li>Content with inaccurate or outdated information</li>
+                        <li>Material that violates copyright or intellectual property laws</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i> Why Share Resources?</h5>
+                    <p>By sharing quality resources, you help create a valuable knowledge base for students worldwide. Your contribution makes a difference!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resource Examples -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4 class="mb-0">Examples of Great Resources</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Khan Academy - Calculus</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Mathematics | College</h6>
+                            <p class="card-text">Comprehensive learning resources for calculus, from limits to integration.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">MIT OpenCourseWare</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Multiple Subjects | College</h6>
+                            <p class="card-text">Full course materials from MIT classes, including lectures, assignments, and exams.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">freeCodeCamp</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Programming | All Levels</h6>
+                            <p class="card-text">Interactive coding tutorials covering web development and programming fundamentals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/resources.js') }}"></script>
+{% endblock %}

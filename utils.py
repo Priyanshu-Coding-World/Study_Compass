@@ -1,99 +1,131 @@
-from flask_mail import Message
-from models import resources_data, forum_topics, forum_posts, career_paths, career_jobs
-import logging
+from models import Resource, ForumTopic, ForumPost, CareerPath
 
-def send_notification_email(mail, subject, content):
-    """Send notification email with specified subject and content"""
-    try:
-        msg = Message(
-            subject=subject,
-            recipients=["admin@studentscompass.com"]  # Update with actual admin email
-        )
-        msg.body = content
-        mail.send(msg)
-        logging.info(f"Notification email sent: {subject}")
-        return True
-    except Exception as e:
-        logging.error(f"Failed to send notification email: {str(e)}")
-        raise e
+def get_resources_by_category(category="all", level="all"):
+    """
+    Get resources filtered by category and level.
+    
+    Args:
+        category (str): The category to filter by, or "all" for all categories
+        level (str): The level to filter by, or "all" for all levels
+    
+    Returns:
+        list: Filtered list of Resource objects
+    """
+    resources = Resource.get_all()
+    
+    # Apply category filter if not "all"
+    if category != "all":
+        resources = [r for r in resources if r.category == category]
+    
+    # Apply level filter if not "all"
+    if level != "all":
+        resources = [r for r in resources if r.level == level]
+    
+    return resources
 
-def search_content(query):
-    """Search all content based on query string"""
+def search_all_content(query):
+    """
+    Search across all content types for matching query.
+    
+    Args:
+        query (str): The search query string
+    
+    Returns:
+        dict: Results categorized by content type
+    """
     if not query or len(query) < 2:
-        return []
+        return {
+            "resources": [],
+            "forum_topics": [],
+            "forum_posts": [],
+            "career_paths": []
+        }
     
-    query = query.lower()
-    results = []
+    # Search in each content type
+    resources = Resource.search(query)
+    forum_topics = ForumTopic.search(query)
+    forum_posts = ForumPost.search(query)
+    career_paths = CareerPath.search(query)
     
-    # Search resources
-    for resource in resources_data:
-        if (query in resource['title'].lower() or 
-            query in resource['description'].lower() or 
-            query in resource['category'].lower()):
-            results.append({
-                'type': 'resource',
-                'id': resource['id'],
-                'title': resource['title'],
-                'description': resource['description'],
-                'url': f"/resources?category={resource['category']}"
-            })
-    
-    # Search forum topics
-    for topic in forum_topics:
-        if (query in topic['title'].lower() or 
-            query in topic['description'].lower()):
-            results.append({
-                'type': 'forum',
-                'id': topic['id'],
-                'title': topic['title'],
-                'description': topic['description'],
-                'url': f"/forum/topic/{topic['id']}"
-            })
-    
-    # Search forum posts
-    for post in forum_posts:
-        if query in post['content'].lower():
-            # Find the topic this post belongs to
-            topic = next((t for t in forum_topics if t['id'] == post['topic_id']), None)
-            if topic:
-                results.append({
-                    'type': 'forum_post',
-                    'id': post['id'],
-                    'title': f"Reply in: {topic['title']}",
-                    'description': post['content'][:100] + '...' if len(post['content']) > 100 else post['content'],
-                    'url': f"/forum/topic/{post['topic_id']}"
-                })
-    
-    # Search career paths
-    for path in career_paths:
-        if (query in path['title'].lower() or 
-            query in path['description'].lower()):
-            results.append({
-                'type': 'career_path',
-                'id': path['id'],
-                'title': path['title'],
-                'description': path['description'],
-                'url': f"/career"
-            })
-    
-    # Search career jobs
-    for job in career_jobs:
-        if (query in job['title'].lower() or 
-            query in job['description'].lower() or
-            query in job['company'].lower() or
-            query in job['category'].lower()):
-            results.append({
-                'type': 'job',
-                'id': job['id'],
-                'title': job['title'],
-                'description': f"{job['company']} - {job['location']}",
-                'url': f"/career/jobs?category={job['category']}"
-            })
-    
-    return results
+    return {
+        "resources": resources,
+        "forum_topics": forum_topics,
+        "forum_posts": forum_posts,
+        "career_paths": career_paths
+    }
 
-def get_resources_by_category(category):
-    """Get resources filtered by category"""
-    if category == 'all':
-        return resources_data
-    return [r for r in resources_data if r['category'] == category]
+def get_career_recommendations(interest_area, work_environment, work_style, education_willingness, skills_strengths):
+    """
+    Get career recommendations based on quiz answers.
+    
+    Args:
+        interest_area (str): Primary interest area
+        work_environment (str): Preferred work environment
+        work_style (str): Preferred work style
+        education_willingness (str): Maximum education level willing to pursue
+        skills_strengths (str): Primary skills or strengths
+    
+    Returns:
+        list: List of recommended CareerPath objects
+    """
+    all_careers = CareerPath.get_all()
+    recommended_careers = []
+    
+    # Map education willingness to numerical values for comparison
+    education_levels = {
+        'high_school': 1,
+        'associate': 2,
+        'bachelor': 3,
+        'master': 4,
+        'doctoral': 5
+    }
+    
+    user_education_level = education_levels.get(education_willingness, 3)
+    
+    # Simple recommendation algorithm
+    for career in all_careers:
+        score = 0
+        
+        # Check interest area match
+        if interest_area == 'technology' and any(tech in career.title.lower() for tech in ['developer', 'software', 'data', 'it', 'computer']):
+            score += 3
+        elif interest_area == 'healthcare' and any(health in career.title.lower() for health in ['health', 'nurse', 'doctor', 'therapist', 'medical']):
+            score += 3
+        elif interest_area == 'business' and any(business in career.title.lower() for business in ['business', 'financial', 'account', 'market', 'manager']):
+            score += 3
+        elif interest_area == 'education' and any(edu in career.title.lower() for edu in ['teacher', 'educator', 'professor', 'instructor']):
+            score += 3
+        
+        # Check education level match
+        required_education = career.education_requirements.lower()
+        if 'high school' in required_education and user_education_level >= 1:
+            score += 2
+        elif 'associate' in required_education and user_education_level >= 2:
+            score += 2
+        elif 'bachelor' in required_education and user_education_level >= 3:
+            score += 2
+        elif 'master' in required_education and user_education_level >= 4:
+            score += 2
+        elif 'doctor' in required_education and user_education_level >= 5:
+            score += 2
+        
+        # Check skills match
+        if skills_strengths == 'technical' and any(tech in ' '.join(career.skills).lower() for tech in ['program', 'technical', 'computer', 'data', 'analytical']):
+            score += 2
+        elif skills_strengths == 'creative' and any(creative in ' '.join(career.skills).lower() for creative in ['creative', 'design', 'art', 'writing']):
+            score += 2
+        elif skills_strengths == 'people' and any(people in ' '.join(career.skills).lower() for people in ['communication', 'interpersonal', 'people', 'teaching']):
+            score += 2
+        
+        # If score is high enough, add to recommendations
+        if score >= 3:
+            recommended_careers.append({
+                'career': career,
+                'score': score
+            })
+    
+    # Sort by score in descending order
+    recommended_careers.sort(key=lambda x: x['score'], reverse=True)
+    
+    # Return just the career objects
+    return [r['career'] for r in recommended_careers]

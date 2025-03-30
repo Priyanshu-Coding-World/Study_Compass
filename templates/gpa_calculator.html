@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+
+{% block title %}GPA Calculator - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">GPA Calculator</h1>
+    <p class="lead">Calculate your Grade Point Average based on your course grades and credits.</p>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">Course Information</h4>
+                </div>
+                <div class="card-body">
+                    <form id="gpaCalculatorForm" class="needs-validation" novalidate>
+                        <div id="courseList">
+                            <!-- Course rows will be added here by JavaScript -->
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <button type="button" id="addCourseBtn" class="btn btn-outline-primary">
+                                    <i class="fas fa-plus me-1"></i> Add Course
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button type="button" id="calculateGpaBtn" class="btn btn-primary">
+                            <i class="fas fa-calculator me-1"></i> Calculate GPA
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- GPA Result -->
+            <div id="gpaResult" class="mt-4"></div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">How to Use</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li>Enter the name of each course</li>
+                        <li>Select the grade you received</li>
+                        <li>Enter the number of credit hours</li>
+                        <li>Add more courses as needed</li>
+                        <li>Click "Calculate GPA"</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Grade Scale</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Letter Grade</th>
+                                    <th>Grade Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>A</td>
+                                    <td>4.0</td>
+                                </tr>
+                                <tr>
+                                    <td>A-</td>
+                                    <td>3.7</td>
+                                </tr>
+                                <tr>
+                                    <td>B+</td>
+                                    <td>3.3</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>3.0</td>
+                                </tr>
+                                <tr>
+                                    <td>B-</td>
+                                    <td>2.7</td>
+                                </tr>
+                                <tr>
+                                    <td>C+</td>
+                                    <td>2.3</td>
+                                </tr>
+                                <tr>
+                                    <td>C</td>
+                                    <td>2.0</td>
+                                </tr>
+                                <tr>
+                                    <td>C-</td>
+                                    <td>1.7</td>
+                                </tr>
+                                <tr>
+                                    <td>D+</td>
+                                    <td>1.3</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>1.0</td>
+                                </tr>
+                                <tr>
+                                    <td>F</td>
+                                    <td>0.0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/study_tools.js') }}"></script>
+{% endblock %}

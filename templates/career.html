@@ -1,0 +1,146 @@
+{% extends "layout.html" %}
+
+{% block title %}Career Paths - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Explore Career Paths</h1>
+    <p class="lead">Discover potential career options, requirements, and opportunities to help plan your future.</p>
+    
+    <!-- Filters and Actions -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3 mb-md-0">
+            <label for="careerFilter" class="form-label">Filter by Field</label>
+            <select class="form-select" id="careerFilter">
+                <option value="all">All Fields</option>
+                <option value="technology">Technology</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="business">Business</option>
+                <option value="education">Education</option>
+            </select>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+            <label for="salaryRangeFilter" class="form-label">Minimum Salary Range</label>
+            <select class="form-select" id="salaryRangeFilter">
+                <option value="0">Any Salary</option>
+                <option value="50">$50,000+</option>
+                <option value="75">$75,000+</option>
+                <option value="100">$100,000+</option>
+                <option value="125">$125,000+</option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <div class="w-100">
+                <button type="button" id="compareSelectedBtn" class="btn btn-primary w-100" disabled>
+                    Select at least 2 careers to compare
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Career Paths -->
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Career List -->
+            {% for career in career_paths %}
+            <div class="card career-path mb-4" data-id="{{ career.id }}">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">{{ career.title }}</h3>
+                    <div class="form-check">
+                        <input class="form-check-input compare-career" type="checkbox" value="{{ career.id }}" id="compare{{ career.id }}">
+                        <label class="form-check-label" for="compare{{ career.id }}">
+                            Compare
+                        </label>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="career-description">{{ career.description }}</p>
+                    
+                    <h5>Education Requirements</h5>
+                    <p class="education-requirements">{{ career.education_requirements }}</p>
+                    
+                    <h5>Key Skills</h5>
+                    <div class="mb-3">
+                        {% for skill in career.skills %}
+                        <span class="badge bg-info me-2 mb-2 skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="row mt-4 career-path-meta">
+                        <div class="col-md-6 mb-2 mb-md-0">
+                            <strong>Salary Range:</strong>
+                            <span class="salary-range">{{ career.salary_range }}</span>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Growth Outlook:</strong>
+                            <span class="growth-outlook">{{ career.growth_outlook }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Career Quiz Promo -->
+            <div class="card mb-4">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-question-circle fa-3x mb-3 text-primary"></i>
+                    <h4>Not Sure Where to Start?</h4>
+                    <p>Take our career quiz to discover paths that might match your interests and skills.</p>
+                    <a href="{{ url_for('career_quiz') }}" class="btn btn-primary">Take Career Quiz</a>
+                </div>
+            </div>
+            
+            <!-- Career Resources -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Career Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="fas fa-link me-2"></i>
+                            <a href="https://www.onetonline.org/" target="_blank" rel="noopener">O*NET OnLine</a>
+                            <p class="text-muted small mb-0">Detailed information about occupations and skills</p>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-link me-2"></i>
+                            <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener">Occupational Outlook Handbook</a>
+                            <p class="text-muted small mb-0">Career information and job projections</p>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-link me-2"></i>
+                            <a href="https://www.linkedin.com/learning/" target="_blank" rel="noopener">LinkedIn Learning</a>
+                            <p class="text-muted small mb-0">Courses to develop career skills</p>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-link me-2"></i>
+                            <a href="https://www.glassdoor.com/" target="_blank" rel="noopener">Glassdoor</a>
+                            <p class="text-muted small mb-0">Company reviews and salary information</p>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-link me-2"></i>
+                            <a href="https://www.indeed.com/" target="_blank" rel="noopener">Indeed</a>
+                            <p class="text-muted small mb-0">Job listings and company reviews</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Discussion Link -->
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center py-4">
+                    <h4>Have Career Questions?</h4>
+                    <p>Connect with other students and professionals in our forum to discuss career paths and opportunities.</p>
+                    <a href="{{ url_for('forum') }}" class="btn btn-light">Visit Forum</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/career.js') }}"></script>
+{% endblock %}

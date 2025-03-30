@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}Study Tools - The Student's Compass{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Study Tools</h1>
+    <p class="lead">These tools are designed to help you organize your studies, calculate your GPA, create flashcards, and properly cite your sources.</p>
+    
+    <div class="row g-4 mt-3">
+        <!-- GPA Calculator -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card tool-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-calculator fa-3x mb-3 text-primary"></i>
+                    <h4 class="card-title">GPA Calculator</h4>
+                    <p class="card-text">Calculate your Grade Point Average based on your course grades and credits.</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 text-center">
+                    <a href="{{ url_for('gpa_calculator') }}" class="btn btn-primary stretched-link">Open Tool</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Timetable Builder -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card tool-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-alt fa-3x mb-3 text-primary"></i>
+                    <h4 class="card-title">Timetable Builder</h4>
+                    <p class="card-text">Create and manage your weekly schedule with classes, study periods, and activities.</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 text-center">
+                    <a href="{{ url_for('timetable_builder') }}" class="btn btn-primary stretched-link">Open Tool</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Flashcard Generator -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card tool-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-sticky-note fa-3x mb-3 text-primary"></i>
+                    <h4 class="card-title">Flashcard Generator</h4>
+                    <p class="card-text">Create digital flashcards to help memorize key concepts and definitions.</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 text-center">
+                    <a href="{{ url_for('flashcard_generator') }}" class="btn btn-primary stretched-link">Open Tool</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Citation Generator -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card tool-card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-quote-right fa-3x mb-3 text-primary"></i>
+                    <h4 class="card-title">Citation Generator</h4>
+                    <p class="card-text">Generate properly formatted citations for books, articles, and websites.</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 text-center">
+                    <a href="{{ url_for('citation_generator') }}" class="btn btn-primary stretched-link">Open Tool</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Usage Tips -->
+    <div class="card mt-5">
+        <div class="card-header">
+            <h4 class="mb-0">Study Tool Tips</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-lightbulb me-2 text-warning"></i>Effective Study Strategies</h5>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item">Use the <strong>Pomodoro Technique</strong>: 25 minutes of focused study followed by a 5-minute break</li>
+                        <li class="list-group-item">Create a dedicated study space free from distractions</li>
+                        <li class="list-group-item">Use the <strong>Timetable Builder</strong> to create a consistent study schedule</li>
+                        <li class="list-group-item">Practice <strong>active recall</strong> with our Flashcard Generator rather than passive reading</li>
+                        <li class="list-group-item">Break larger topics into smaller, manageable chunks</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-check-circle me-2 text-success"></i>Getting the Most from Our Tools</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Update your <strong>GPA Calculator</strong> each semester to track your progress</li>
+                        <li class="list-group-item">Use <strong>color coding</strong> in your timetable to distinguish between different types of activities</li>
+                        <li class="list-group-item">Create <strong>flashcards</strong> immediately after learning new material</li>
+                        <li class="list-group-item">Save the generated citations to a document as you research</li>
+                        <li class="list-group-item">Share your resources and study techniques on our <a href="{{ url_for('forum') }}">forum</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
